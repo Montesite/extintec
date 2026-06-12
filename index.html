@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extintec</title>
+  <meta name="description" content="Extintec - Engenharia de Segurança e Combate a Incêndios. Credenciada no CREA-MA nº 542260DDMA. Projetos, instalação e manutenção de sistemas preventivos em todo o Maranhão.">
+  <meta property="og:title" content="Extintec - Engenharia de Segurança e Combate a Incêndios">
+  <meta property="og:description" content="Extintec - Engenharia de Segurança e Combate a Incêndios. Credenciada no CREA-MA nº 542260DDMA. Atende todo o Maranhão com projetos, instalação e manutenção de sistemas preventivos.">
+  <meta property="og:image" content="Extin_Tec_Logotipo_Oficial_BG_Mostarda.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ============================================================
+       RESET & TOKENS
+    ============================================================ */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#1C2333;
+      --primary-dark:#0F1520;
+      --orange:#E8421E;
+      --gold:#F5831F;
+      --gray:#5C6773;
+      --text:#1A202C;
+      --text-med:#4A5568;
+      --text-light:#718096;
+      --bg:#F7F8FA;
+      --bg-alt:#ECEEF2;
+      --white:#FFFFFF;
+      --shadow:0 4px 20px rgba(0,0,0,.09);
+      --shadow-lg:0 12px 44px rgba(0,0,0,.14);
+      --radius:12px;
+      --radius-lg:20px;
+      --ease:.3s ease;
+      --hh:80px;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins',sans-serif;color:var(--text);background:var(--white);line-height:1.6;overflow-x:hidden}
+    img{max-width:100%;height:auto;display:block}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+
+    /* ============================================================
+       SCROLL PROGRESS BAR
+    ============================================================ */
+    #progress-bar{
+      position:fixed;top:0;left:0;height:3px;width:0%;
+      background:linear-gradient(90deg,var(--orange),var(--gold));
+      z-index:2000;transition:width .1s linear;
+    }
+
+    /* ============================================================
+       KEYFRAMES
+    ============================================================ */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+    @keyframes fadeLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+    @keyframes fadeRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+    @keyframes scaleIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+    @keyframes spinPop{from{opacity:0;transform:rotate(-90deg) scale(.5)}to{opacity:1;transform:none}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+    @keyframes shine{0%{opacity:0;left:-60%}60%{opacity:.35}100%{opacity:0;left:120%}}
+    @keyframes borderPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,66,30,.35)}70%{box-shadow:0 0 0 10px rgba(232,66,30,0)}}
+    @keyframes grow{from{width:0}to{width:60px}}
+    @keyframes countUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    .badge{
+      display:inline-block;background:var(--orange);color:#fff;
+      font-size:.72rem;font-weight:600;padding:4px 18px;
+      border-radius:50px;margin-bottom:.9rem;letter-spacing:1.2px;text-transform:uppercase;
+    }
+    .sec-title{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:700;color:var(--primary);margin-bottom:.4rem}
+    .sec-sub{color:var(--text-med);font-size:1rem;margin-bottom:3rem}
+    .sec-head{text-align:center;margin-bottom:3.5rem}
+    .hl{color:var(--orange)}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:14px 28px;border-radius:8px;
+      font-family:'Poppins',sans-serif;font-weight:600;font-size:.92rem;
+      cursor:pointer;border:none;transition:var(--ease);
+      position:relative;overflow:hidden;
+    }
+    .btn-primary{background:var(--orange);color:#fff}
+    .btn-primary:hover{background:#c73518;transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,66,30,.38)}
+    .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+    .btn-outline:hover{background:rgba(255,255,255,.14);border-color:#fff;transform:translateY(-2px)}
+    .btn-wa{background:#25D366;color:#fff}
+    .btn-wa:hover{background:#1da851;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.38)}
+
+    /* ============================================================
+       ANIMATION SYSTEM
+    ============================================================ */
+    /* Base: elements start hidden, transition in when .on is added */
+    .anim{
+      opacity:0;
+      transition:
+        opacity .65s ease calc(var(--i,0) * 90ms),
+        transform .65s ease calc(var(--i,0) * 90ms);
+    }
+    .anim.up    { transform:translateY(28px) }
+    .anim.left  { transform:translateX(-40px) }
+    .anim.right { transform:translateX(40px) }
+    .anim.scale { transform:scale(.85) }
+    .anim.on    { opacity:1; transform:none }
+
+    /* Respect prefers-reduced-motion */
+    @media(prefers-reduced-motion:reduce){
+      .anim{transition:opacity .3s ease!important;transform:none!important}
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      background:var(--primary);height:var(--hh);
+      display:flex;align-items:center;
+      box-shadow:0 2px 20px rgba(0,0,0,.28);
+      transition:background var(--ease),box-shadow var(--ease);
+    }
+    header.scrolled{background:var(--primary-dark);box-shadow:0 4px 30px rgba(0,0,0,.4)}
+    .h-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      width:100%;max-width:1200px;margin:0 auto;padding:0 24px;
+    }
+    .logo-box{
+      display:flex;align-items:center;flex-shrink:0;
+      transition:transform var(--ease);
+    }
+    .logo-box:hover{transform:scale(1.03)}
+    .logo-box img{height:80px;width:auto}
+    nav{display:flex;align-items:center;gap:4px}
+    nav a{
+      color:rgba(255,255,255,.82);font-size:.875rem;font-weight:500;
+      padding:8px 13px;border-radius:6px;transition:var(--ease);
+    }
+    nav a:hover,nav a.active-nav{color:#fff;background:rgba(255,255,255,.1)}
+    nav a.active-nav{color:var(--gold)}
+    .nav-cta{background:var(--orange)!important;color:#fff!important;margin-left:8px}
+    .nav-cta:hover{background:#c73518!important}
+
+    /* Hamburger */
+    .hbg{
+      display:none;flex-direction:column;justify-content:center;gap:5px;
+      cursor:pointer;padding:8px;background:none;border:none;width:40px;height:40px;
+    }
+    .hbg span{
+      display:block;width:25px;height:2px;background:#fff;
+      border-radius:2px;transition:transform .35s ease,opacity .25s ease;
+      transform-origin:center;
+    }
+    .hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hbg.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* Mobile nav */
+    nav.mob{
+      display:none;flex-direction:column;
+      position:fixed;top:var(--hh);left:0;right:0;
+      background:var(--primary-dark);
+      padding:0 20px;gap:2px;
+      box-shadow:0 10px 30px rgba(0,0,0,.35);
+      max-height:0;overflow:hidden;
+      transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .4s ease;
+    }
+    nav.mob.open{
+      max-height:400px;
+      padding:16px 20px;
+    }
+    nav.mob a{
+      width:100%;text-align:center;padding:11px;
+      border-radius:8px;
+    }
+    nav.mob .nav-cta{margin-left:0;margin-top:6px}
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #inicio{
+      min-height:calc(100vh - var(--hh));position:relative;
+      display:flex;align-items:center;
+      margin-top:var(--hh);overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;
+      background:url('Extintec_midias/003_midia_3.jpg') center/cover no-repeat;
+      background-attachment:fixed;
+    }
+    .hero-ov{
+      position:absolute;inset:0;
+      background:linear-gradient(135deg,
+        rgba(10,18,32,.94) 0%,
+        rgba(28,35,51,.88) 55%,
+        rgba(15,22,34,.80) 100%);
+    }
+    /* Subtle animated gradient overlay */
+    .hero-ov::after{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(232,66,30,.08) 0%,transparent 70%);
+      animation:pulse 8s ease-in-out infinite;
+    }
+    .hero-c{
+      position:relative;z-index:1;
+      max-width:700px;padding:70px 0 50px;
+    }
+    /* Hero content entrance animations — CSS only */
+    .hero-pill{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(232,66,30,.18);border:1px solid rgba(232,66,30,.38);
+      color:var(--gold);font-size:.78rem;font-weight:600;
+      padding:6px 18px;border-radius:50px;margin-bottom:1.5rem;letter-spacing:1px;
+      animation:slideDown .65s ease .15s both;
+    }
+    .hero-c h1{
+      font-size:clamp(3rem,7vw,5rem);font-weight:800;
+      color:#fff;line-height:1.05;margin-bottom:.9rem;letter-spacing:-1px;
+      animation:fadeUp .75s ease .35s both;
+    }
+    .hero-c h1 span{color:var(--orange)}
+    .hero-c h2{
+      font-size:clamp(1rem,2.2vw,1.3rem);font-weight:400;
+      color:rgba(255,255,255,.83);margin-bottom:2.2rem;line-height:1.65;
+      animation:fadeUp .75s ease .55s both;
+    }
+    .hero-btns{
+      display:flex;gap:14px;flex-wrap:wrap;
+      animation:fadeUp .75s ease .75s both;
+    }
+    .hero-stats{
+      position:relative;z-index:1;display:flex;gap:36px;
+      margin-top:4rem;flex-wrap:wrap;
+      animation:fadeUp .75s ease .95s both;
+    }
+    .hs-item .n{font-size:2rem;font-weight:800;color:var(--orange);line-height:1}
+    .hs-item .l{font-size:.78rem;color:rgba(255,255,255,.65);margin-top:3px}
+    /* Divider in hero stats */
+    .hs-item:not(:last-child){
+      padding-right:36px;
+      border-right:1px solid rgba(255,255,255,.15);
+    }
+
+    /* ============================================================
+       STATS BAR
+    ============================================================ */
+    .stats-bar{background:var(--primary);padding:40px 0}
+    .stats-g{display:grid;grid-template-columns:repeat(4,1fr)}
+    .stat{
+      text-align:center;padding:16px 20px;
+      border-right:1px solid rgba(255,255,255,.09);
+    }
+    .stat:last-child{border-right:none}
+    .stat i{
+      font-size:1.7rem;color:var(--gold);margin-bottom:8px;display:block;
+      transition:transform var(--ease);
+    }
+    .stat:hover i{transform:scale(1.2) rotate(-5deg)}
+    .stat .n{font-size:1.9rem;font-weight:800;color:#fff;line-height:1}
+    .stat .l{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:4px}
+
+    /* ============================================================
+       SOBRE
+    ============================================================ */
+    #sobre{padding:100px 0;background:var(--white)}
+    .sobre-g{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+    .sobre-t h2{
+      font-size:clamp(1.6rem,2.8vw,2.1rem);font-weight:700;
+      color:var(--primary);margin-bottom:1.4rem;line-height:1.3;
+    }
+    .sobre-t p{color:var(--text-med);margin-bottom:.9rem;line-height:1.8;font-size:.95rem}
+    .crea{
+      display:inline-flex;align-items:center;gap:14px;
+      background:var(--bg);border:2px solid var(--orange);
+      border-radius:var(--radius);padding:16px 22px;margin-top:1.5rem;
+      transition:var(--ease);
+    }
+    .crea:hover{background:#fff4f0;box-shadow:0 4px 18px rgba(232,66,30,.15)}
+    .crea .ic{font-size:2rem;color:var(--orange);flex-shrink:0;animation:float 4s ease-in-out infinite}
+    .crea .tx strong{display:block;font-size:.92rem;color:var(--primary);margin-bottom:2px}
+    .crea .tx span{font-size:.8rem;color:var(--text-light)}
+    .sobre-imgs{position:relative;padding-bottom:42px}
+    .sobre-main{
+      border-radius:var(--radius-lg);overflow:hidden;
+      box-shadow:var(--shadow-lg);
+    }
+    .sobre-main img{
+      width:100%;height:380px;object-fit:cover;object-position:top;
+      transition:transform .7s ease;
+    }
+    .sobre-main:hover img{transform:scale(1.03)}
+    .sobre-float{
+      position:absolute;bottom:0;left:-28px;width:260px;
+      border-radius:var(--radius);overflow:hidden;
+      box-shadow:var(--shadow-lg);border:4px solid #fff;
+    }
+    .sobre-float img{width:100%;height:200px;object-fit:cover;transition:transform .7s ease}
+    .sobre-float:hover img{transform:scale(1.06)}
+
+    /* Decorative ring behind images */
+    .sobre-imgs::before{
+      content:'';position:absolute;
+      bottom:-20px;right:-20px;
+      width:200px;height:200px;
+      border:3px solid rgba(232,66,30,.12);
+      border-radius:50%;
+    }
+
+    /* ============================================================
+       VALORES
+    ============================================================ */
+    #valores{padding:80px 0;background:var(--bg)}
+    .vals-g{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:3rem}
+    .val{
+      background:#fff;border-radius:var(--radius);
+      padding:30px 20px;text-align:center;
+      box-shadow:var(--shadow);
+      transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease);
+      border-bottom:3px solid transparent;
+      position:relative;overflow:hidden;
+    }
+    .val::before{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(232,66,30,.04),rgba(245,131,31,.04));
+      opacity:0;transition:opacity var(--ease);
+    }
+    .val:hover{transform:translateY(-6px);border-bottom-color:var(--orange);box-shadow:var(--shadow-lg)}
+    .val:hover::before{opacity:1}
+    .val-ic{
+      width:60px;height:60px;
+      background:linear-gradient(135deg,var(--orange),var(--gold));
+      border-radius:50%;display:flex;align-items:center;justify-content:center;
+      margin:0 auto 1rem;font-size:1.4rem;color:#fff;
+      transition:transform var(--ease);
+    }
+    .val:hover .val-ic{transform:scale(1.12) rotate(-8deg)}
+    .val h3{font-size:.88rem;font-weight:600;color:var(--primary);line-height:1.4}
+
+    /* ============================================================
+       SERVIÇOS
+    ============================================================ */
+    #servicos{
+      padding:100px 0;
+      background:url('Extintec_midias/012_midia_12.jpg') center/cover no-repeat;
+      position:relative;
+    }
+    #servicos::before{
+      content:'';position:absolute;inset:0;
+      background:rgba(255,255,255,.88);
+    }
+    #servicos .container{position:relative;z-index:1}
+    .serv-g{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .serv-card{
+      background:#fff;border-radius:var(--radius-lg);
+      padding:40px 30px;text-align:center;
+      box-shadow:var(--shadow);
+      transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease);
+      border:2px solid transparent;
+      position:relative;overflow:hidden;
+    }
+    /* Animated top stripe */
+    .serv-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg,var(--orange),var(--gold));
+      transform:scaleX(0);transition:transform .4s ease;transform-origin:left;
+    }
+    /* Shine sweep on hover */
+    .serv-card::after{
+      content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+      background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.25) 50%,transparent 60%);
+      opacity:0;transition:opacity .1s;pointer-events:none;
+    }
+    .serv-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:rgba(232,66,30,.15)}
+    .serv-card:hover::before{transform:scaleX(1)}
+    .serv-card:hover::after{animation:shine .6s ease forwards}
+    .serv-img{width:96px;height:96px;margin:0 auto 1.4rem;transition:transform .4s ease}
+    .serv-img img{width:100%;height:100%;object-fit:contain}
+    .serv-card:hover .serv-img{transform:scale(1.1) rotate(5deg)}
+    .serv-ic{
+      width:96px;height:96px;border-radius:50%;
+      background:linear-gradient(135deg,var(--orange),var(--gold));
+      display:flex;align-items:center;justify-content:center;
+      margin:0 auto 1.4rem;font-size:2.4rem;color:#fff;
+      transition:transform .4s ease;
+    }
+    .serv-card:hover .serv-ic{transform:scale(1.1) rotate(-8deg)}
+    .serv-card h3{font-size:1.05rem;font-weight:700;color:var(--primary);margin-bottom:.65rem}
+    .serv-card p{font-size:.88rem;color:var(--text-med);line-height:1.75}
+
+    /* ============================================================
+       PRODUTOS
+    ============================================================ */
+    #produtos{
+      padding:100px 0;background:var(--primary);
+      position:relative;overflow:hidden;
+    }
+    #produtos::before{
+      content:'';position:absolute;top:-40%;right:-8%;
+      width:550px;height:550px;
+      background:radial-gradient(circle,rgba(232,66,30,.14) 0%,transparent 70%);
+      border-radius:50%;pointer-events:none;
+      animation:pulse 6s ease-in-out infinite;
+    }
+    #produtos::after{
+      content:'';position:absolute;bottom:-30%;left:-6%;
+      width:400px;height:400px;
+      background:radial-gradient(circle,rgba(245,131,31,.1) 0%,transparent 70%);
+      border-radius:50%;pointer-events:none;
+    }
+    #produtos .sec-title{color:#fff}
+    #produtos .sec-sub{color:rgba(255,255,255,.68)}
+    .prod-g{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .prod{
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.11);
+      border-radius:var(--radius);padding:36px 22px;
+      text-align:center;transition:var(--ease);
+      backdrop-filter:blur(8px);position:relative;overflow:hidden;
+    }
+    .prod::before{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(232,66,30,.08),rgba(245,131,31,.05));
+      opacity:0;transition:opacity var(--ease);
+    }
+    .prod:hover{
+      background:rgba(255,255,255,.12);border-color:var(--orange);
+      transform:translateY(-6px);box-shadow:0 12px 32px rgba(232,66,30,.2);
+    }
+    .prod:hover::before{opacity:1}
+    .prod i{
+      font-size:2.8rem;color:var(--gold);
+      margin-bottom:.9rem;display:block;
+      transition:transform .4s ease;
+    }
+    .prod:hover i{transform:scale(1.2) rotate(-10deg)}
+    .prod h3{font-size:.96rem;font-weight:600;color:#fff;margin-bottom:.5rem}
+    .prod p{font-size:.83rem;color:rgba(255,255,255,.6);line-height:1.65}
+
+
+    /* ============================================================
+       AVCB
+    ============================================================ */
+    #avcb{padding:100px 0;background:var(--bg)}
+    .avcb-g{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+    .avcb-img{
+      border-radius:var(--radius-lg);
+      overflow:hidden;
+      box-shadow:var(--shadow-lg);
+    }
+    .avcb-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .avcb-content .badge{margin-bottom:1rem}
+    .avcb-content h2{
+      font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:800;
+      color:var(--primary);margin-bottom:1rem;line-height:1.25;
+    }
+    .avcb-content p{
+      color:var(--text-med);line-height:1.8;margin-bottom:1rem;
+    }
+    .avcb-list{list-style:none;padding:0;margin:1.4rem 0 2rem}
+    .avcb-list li{
+      display:flex;align-items:flex-start;gap:12px;
+      padding:.55rem 0;border-bottom:1px solid var(--bg-alt);
+      color:var(--text-med);font-size:.96rem;line-height:1.6;
+    }
+    .avcb-list li:last-child{border-bottom:none}
+    .avcb-list li i{color:var(--orange);margin-top:3px;flex-shrink:0}
+    .avcb-alert{
+      background:rgba(232,66,30,.08);border-left:4px solid var(--orange);
+      border-radius:0 var(--radius) var(--radius) 0;
+      padding:14px 18px;margin-bottom:1.8rem;
+      color:var(--primary);font-size:.94rem;font-weight:600;
+    }
+    .avcb-alert i{color:var(--orange);margin-right:8px}
+    @media(max-width:900px){
+      .avcb-g{grid-template-columns:1fr;gap:36px}
+      #avcb{padding:70px 0}
+    }
+
+    /* Lightbox */
+    .lb{
+      display:none;position:fixed;inset:0;
+      background:rgba(0,0,0,.93);z-index:9999;
+      align-items:center;justify-content:center;
+    }
+    .lb.on{display:flex;animation:scaleIn .25s ease}
+    .lb img{
+      max-width:90vw;max-height:85vh;
+      object-fit:contain;border-radius:var(--radius);
+      box-shadow:0 20px 60px rgba(0,0,0,.5);
+    }
+    .lb-x{
+      position:absolute;top:22px;right:22px;
+      background:rgba(255,255,255,.14);border:none;color:#fff;
+      width:44px;height:44px;border-radius:50%;font-size:1.2rem;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;
+      transition:var(--ease);
+    }
+    .lb-x:hover{background:var(--orange);transform:rotate(90deg)}
+    .lb-nav{
+      position:absolute;top:50%;transform:translateY(-50%);
+      background:rgba(255,255,255,.14);border:none;color:#fff;
+      width:50px;height:50px;border-radius:50%;font-size:1.2rem;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;
+      transition:var(--ease);
+    }
+    .lb-nav:hover{background:var(--orange)}
+    .lb-prev{left:22px}
+    .lb-next{right:76px}
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    #cta-banner{
+      padding:80px 0;
+      background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark,#0a1628) 100%);
+      text-align:center;
+    }
+    .cta-inner{max-width:700px;margin:0 auto}
+    .cta-inner h2{
+      font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;
+      color:#fff;margin-bottom:1rem;line-height:1.25;
+    }
+    .cta-inner p{
+      color:rgba(255,255,255,.78);font-size:1.05rem;
+      margin-bottom:2rem;line-height:1.7;
+    }
+    .cta-inner .btn-primary{font-size:1.05rem;padding:16px 38px}
+    .cta-inner .btn-outline{
+      font-size:1.05rem;padding:14px 36px;
+      border:2px solid rgba(255,255,255,.55);color:#fff;
+      background:transparent;border-radius:50px;font-weight:600;
+      cursor:pointer;transition:var(--ease);text-decoration:none;display:inline-block;
+    }
+    .cta-inner .btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff}
+    .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+    /* ============================================================
+       DEPOIMENTOS
+    ============================================================ */
+    #depoimentos{padding:100px 0;background:var(--white)}
+    .dep-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:28px;
+      margin-top:2rem;
+    }
+    .dep-card{
+      background:#fff;border-radius:var(--radius-lg);
+      padding:36px;box-shadow:var(--shadow-lg);
+      position:relative;
+      border-left:5px solid var(--orange);
+      display:flex;flex-direction:column;
+    }
+    .dep-card::before{
+      content:'\201C';position:absolute;top:-10px;left:28px;
+      font-size:6rem;color:var(--orange);opacity:.12;
+      font-family:Georgia,serif;line-height:1;
+    }
+    .dep-stars{color:#F59E0B;font-size:1.1rem;margin-bottom:1rem}
+    .dep-text{
+      font-size:.98rem;color:var(--text-med);
+      line-height:1.8;margin-bottom:1.5rem;font-style:italic;flex:1;
+    }
+    .dep-auth{display:flex;align-items:center;gap:14px}
+    .dep-auth::before{
+      content:'';display:block;width:36px;height:3px;
+      background:var(--orange);border-radius:2px;flex-shrink:0;
+    }
+    .dep-auth-name strong{display:block;font-weight:700;color:var(--primary)}
+    .dep-auth-name span{font-size:.82rem;color:var(--text-light)}
+    @media(max-width:768px){.dep-grid{grid-template-columns:1fr}}
+
+    /* ============================================================
+       CONTATO
+    ============================================================ */
+    #contato{padding:100px 0;background:var(--bg)}
+    .cont-g{max-width:700px;margin:0 auto}
+    .cont-info h2{
+      font-size:clamp(1.6rem,2.8vw,2.1rem);font-weight:700;
+      color:var(--primary);margin-bottom:.9rem;
+    }
+    .cont-info>p{color:var(--text-med);margin-bottom:2rem;line-height:1.8;font-size:.95rem}
+    .cont-items{display:flex;flex-direction:column;gap:18px;margin-bottom:2rem}
+    .cont-item{display:flex;align-items:flex-start;gap:15px}
+    .cont-item .ic{
+      width:46px;height:46px;
+      background:linear-gradient(135deg,var(--orange),var(--gold));
+      border-radius:11px;display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:1.05rem;flex-shrink:0;
+      transition:transform var(--ease);
+    }
+    .cont-item:hover .ic{transform:scale(1.1) rotate(-6deg)}
+    .cont-item .in strong{display:block;font-weight:600;color:var(--primary);margin-bottom:1px}
+    .cont-item .in span,.cont-item .in a{font-size:.88rem;color:var(--text-med)}
+    .cont-item .in a:hover{color:var(--orange)}
+    .soc{display:flex;gap:10px}
+    .soc-a{
+      width:42px;height:42px;border-radius:9px;background:#fff;
+      border:1px solid var(--bg-alt);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.15rem;transition:var(--ease);box-shadow:var(--shadow);
+    }
+    .soc-a:hover{background:var(--orange);color:#fff;border-color:var(--orange);transform:translateY(-3px) rotate(-6deg)}
+    .form-card{background:#fff;border-radius:var(--radius-lg);padding:44px;box-shadow:var(--shadow-lg)}
+    .form-card h3{font-size:1.35rem;font-weight:700;color:var(--primary);margin-bottom:.4rem}
+    .form-card>p{color:var(--text-light);font-size:.87rem;margin-bottom:1.8rem}
+    .fg{margin-bottom:18px}
+    .fg label{display:block;font-size:.84rem;font-weight:500;color:var(--text);margin-bottom:5px}
+    .fg input,.fg textarea,.fg select{
+      width:100%;padding:11px 15px;
+      border:2px solid var(--bg-alt);border-radius:8px;
+      font-family:'Poppins',sans-serif;font-size:.88rem;color:var(--text);
+      background:var(--bg);transition:var(--ease);outline:none;-webkit-appearance:none;
+    }
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px rgba(232,66,30,.1)}
+    .fg textarea{resize:vertical;min-height:110px}
+    .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer{background:var(--primary-dark);color:rgba(255,255,255,.72);padding:64px 0 32px}
+    .foot-g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px}
+    .foot-brand .logo-box{display:inline-flex;margin-bottom:1.4rem}
+    .foot-brand .logo-box img{height:72px}
+    .foot-brand p{font-size:.86rem;line-height:1.8;margin-bottom:.8rem;color:rgba(255,255,255,.58)}
+    .foot-cnpj{font-size:.78rem;color:rgba(255,255,255,.38)}
+    .foot-col h4{color:#fff;font-weight:600;margin-bottom:1.1rem;font-size:.92rem}
+    .foot-col li{margin-bottom:9px}
+    .foot-col li a{
+      color:rgba(255,255,255,.58);font-size:.85rem;
+      transition:var(--ease);display:inline-flex;align-items:center;gap:5px;
+    }
+    .foot-col li a:hover{color:var(--gold);padding-left:4px}
+    .foot-col li a::before{content:'›';color:var(--orange)}
+    .foot-div{border:none;border-top:1px solid rgba(255,255,255,.07);margin-bottom:22px}
+    .foot-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .foot-bot p{font-size:.78rem;color:rgba(255,255,255,.38)}
+    .foot-soc{display:flex;gap:9px}
+    .foot-soc a{
+      width:38px;height:38px;border-radius:8px;
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+      color:rgba(255,255,255,.6);
+      display:flex;align-items:center;justify-content:center;font-size:1rem;
+      transition:var(--ease);
+    }
+    .foot-soc a:hover{background:var(--orange);color:#fff;border-color:var(--orange);transform:translateY(-3px)}
+
+    /* ============================================================
+       WHATSAPP FLOAT
+    ============================================================ */
+    .wa-float{position:fixed;bottom:30px;right:30px;z-index:998}
+    .wa-float a{
+      display:flex;align-items:center;justify-content:center;
+      width:58px;height:58px;background:#25D366;border-radius:50%;
+      color:#fff;font-size:1.65rem;
+      box-shadow:0 4px 18px rgba(37,211,102,.48);
+      transition:var(--ease);
+    }
+    .wa-float a:hover{
+      background:#1da851;
+      box-shadow:0 6px 28px rgba(37,211,102,.56);
+      transform:scale(1.08);
+    }
+
+    /* ============================================================
+       RESPONSIVE — 1024px
+    ============================================================ */
+    @media(max-width:1024px){
+      .sobre-g{gap:40px}
+      .vals-g{grid-template-columns:repeat(3,1fr)}
+      .prod-g{grid-template-columns:repeat(2,1fr)}
+      .foot-g{grid-template-columns:1fr 1fr;gap:36px}
+      .foot-g .foot-brand{grid-column:span 2}
+    }
+
+    /* ============================================================
+       RESPONSIVE — 768px
+    ============================================================ */
+    @media(max-width:768px){
+      :root{--hh:64px}
+
+      /* Hero */
+      .hero-bg{background-attachment:scroll}
+      .hero-c{padding:50px 0 36px}
+      .hero-stats{gap:20px;margin-top:3rem}
+      .hs-item:not(:last-child){padding-right:20px}
+
+      /* Nav → mobile drawer */
+      nav:not(.mob){display:none}
+      .hbg{display:flex}
+
+      /* Layout grids */
+      .sobre-g{grid-template-columns:1fr;gap:36px}
+      .sobre-float{display:none}
+      .sobre-imgs{padding-bottom:0}
+      .sobre-imgs::before{display:none}
+      .sobre-main img{height:260px}
+      .cont-g{grid-template-columns:1fr;gap:36px}
+      .serv-g{grid-template-columns:1fr 1fr;gap:18px}
+      .vals-g{grid-template-columns:repeat(2,1fr);gap:16px}
+      .stats-g{grid-template-columns:repeat(2,1fr)}
+      .stat:nth-child(2){border-right:none}
+      .prod-g{grid-template-columns:repeat(2,1fr)}
+      .foot-g{grid-template-columns:1fr;gap:28px}
+      .foot-g .foot-brand{grid-column:auto}
+
+      /* Slider */
+      .slide{padding:0 12px}
+      .dep-card{padding:28px 20px}
+
+      /* Form */
+      .form-card{padding:28px 20px}
+      .fg-row{grid-template-columns:1fr}
+    }
+
+    /* ============================================================
+       RESPONSIVE — 480px
+    ============================================================ */
+    @media(max-width:480px){
+      .container{padding:0 16px}
+      .serv-g{grid-template-columns:1fr}
+      .vals-g{grid-template-columns:1fr 1fr}
+      .prod-g{grid-template-columns:1fr 1fr;gap:12px}
+      .prod{padding:24px 14px}
+      .hero-btns{flex-direction:column}
+      .hero-btns .btn{justify-content:center;width:100%}
+      .hero-stats{gap:16px}
+      .hs-item .n{font-size:1.6rem}
+      .stats-g{grid-template-columns:repeat(2,1fr)}
+      .stat{padding:12px}
+      .sl-ctrl .sl-btn{display:none}
+      #sobre{padding:70px 0}
+      #valores,#servicos,#produtos,#depoimentos,#contato{padding:70px 0}
+    }
+
+    /* ============================================================
+       RESPONSIVE — 360px (small phones)
+    ============================================================ */
+    @media(max-width:360px){
+      .vals-g{grid-template-columns:1fr}
+      .prod-g{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div id="progress-bar" role="presentation"></div>
+
+<!-- ========== HEADER ========== -->
+<header id="hdr">
+  <div class="h-inner">
+    <a href="#inicio" class="logo-box" aria-label="Extintec — página inicial">
+      <img src="Extin_Tec_Logotipo_Oficial_BG_Mostarda.png" alt="Extintec — Engenharia de Segurança e Combate a Incêndios">
+    </a>
+
+    <!-- Desktop nav -->
+    <nav id="nav-desktop">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato" class="nav-cta btn btn-primary">Fale conosco</a>
+    </nav>
+
+    <!-- Mobile hamburger -->
+    <button class="hbg" id="hbg" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile nav drawer -->
+  <nav class="mob" id="nav-mob">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#contato" class="nav-cta btn btn-primary">Fale conosco</a>
+  </nav>
+</header>
+
+<!-- ========== HERO ========== -->
+<section id="inicio">
+  <div class="hero-bg" role="img" aria-label="Engenheiro inspecionando sistema de combate a incêndios"></div>
+  <div class="hero-ov"></div>
+  <div class="container">
+    <div class="hero-c">
+      <div class="hero-pill">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        CREA-MA nº 542260DDMA
+      </div>
+      <h1><span>Extintec</span></h1>
+      <h2>Engenharia de segurança e combate a incêndios em todo o estado do Maranhão</h2>
+      <div class="hero-btns">
+        <a href="https://wa.me/5598981857003?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          Solicitar orçamento
+        </a>
+        <a href="#sobre" class="btn btn-outline">
+          Conheça a empresa
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hs-item"><div class="n">10+</div><div class="l">Anos de experiência</div></div>
+        <div class="hs-item"><div class="n">500+</div><div class="l">Projetos entregues</div></div>
+        <div class="hs-item"><div class="n">200+</div><div class="l">Clientes atendidos</div></div>
+        <div class="hs-item"><div class="n">MA</div><div class="l">Todo o Maranhão</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== SOBRE ========== -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-g">
+      <div class="sobre-t anim left">
+        <span class="badge">Quem somos</span>
+        <h2>Segurança e credibilidade para proteger o seu patrimônio</h2>
+        <p>A <strong>EXTINTEC — SOLUÇÕES NO COMBATE A INCÊNDIO</strong> está sediada em São José do Ribamar e atende em todo o estado do Maranhão com uma equipe especializada na regulamentação de obras e edificações industriais, comerciais e condomínios.</p>
+        <p>Existimos para tornar os empreendimentos mais seguros e adequados às normas que combatem incêndios, <strong>preservando vidas</strong>. Ao contratar a Extintec, você terá uma equipe experiente capaz de atender sua demanda desde o projeto até a manutenção.</p>
+        <p>Com foco nas ações preventivas, fazemos a análise das demandas que o local ou a obra exige, sempre com o objetivo de preservar vidas e proteger o patrimônio.</p>
+        <div class="crea">
+          <div class="ic"><i class="fa-solid fa-certificate" aria-hidden="true"></i></div>
+          <div class="tx">
+            <strong>Credenciada no CREA-MA</strong>
+            <span>Registro nº 542260DDMA — NBR · NFPA · COSCIP · Bombeiros</span>
+          </div>
+        </div>
+      </div>
+      <div class="sobre-imgs anim right">
+        <div class="sobre-main">
+          <img src="Extintec_midias/013_midia_13.png" alt="Equipe Extintec em treinamento de segurança contra incêndios">
+        </div>
+        <div class="sobre-float">
+          <img src="Extintec_midias/002_midia_2.jpeg" alt="Manutenção e vistoria de extintores de incêndio">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VALORES ========== -->
+<section id="valores">
+  <div class="container">
+    <div class="sec-head">
+      <span class="badge anim scale">Nossos valores</span>
+      <h2 class="sec-title anim up">O que nos <span class="hl">guia</span></h2>
+      <p class="sec-sub anim up">Princípios que norteiam nosso trabalho e relacionamento com os clientes</p>
+    </div>
+    <div class="vals-g">
+      <div class="val anim up">
+        <div class="val-ic"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
+        <h3>Agilidade e segurança nos projetos</h3>
+      </div>
+      <div class="val anim up">
+        <div class="val-ic"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i></div>
+        <h3>Equipe de alta qualificação técnica</h3>
+      </div>
+      <div class="val anim up">
+        <div class="val-ic"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></div>
+        <h3>Preço justo e entrega eficiente</h3>
+      </div>
+      <div class="val anim up">
+        <div class="val-ic"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+        <h3>Respeito ao meio ambiente</h3>
+      </div>
+      <div class="val anim up">
+        <div class="val-ic"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div>
+        <h3>Responsabilidade social</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVIÇOS ========== -->
+<section id="servicos">
+  <div class="container">
+    <div class="sec-head">
+      <span class="badge anim scale">Serviços</span>
+      <h2 class="sec-title anim up">Nossas <span class="hl">soluções</span></h2>
+      <p class="sec-sub anim up">Cobertura completa em prevenção e combate a incêndios para sua empresa ou obra</p>
+    </div>
+    <div class="serv-g">
+      <div class="serv-card anim up">
+        <div class="serv-img">
+          <img src="Extintec_midias/006_midia_6.png" alt="Instalação e manutenção de sistemas preventivos de combate a incêndio">
+        </div>
+        <h3>Preventivos de combate a incêndio</h3>
+        <p>Instalação e manutenção completa de sistemas preventivos, garantindo a proteção da sua edificação conforme as normas técnicas vigentes.</p>
+      </div>
+      <div class="serv-card anim up">
+        <div class="serv-img">
+          <img src="Extintec_midias/009_midia_9.png" alt="Instalação de hidrantes e sinalização de incêndio">
+        </div>
+        <h3>Hidrantes e sinalização</h3>
+        <p>Instalação de hidrantes e placas de sinalização de incêndio em conformidade com as resoluções do Corpo de Bombeiros do Maranhão.</p>
+      </div>
+      <div class="serv-card anim up">
+        <div class="serv-img">
+          <img src="Extintec_midias/010_midia_10.png" alt="Elaboração de projetos técnicos de prevenção de incêndio">
+        </div>
+        <h3>Projetos técnicos</h3>
+        <p>Elaboração de projetos de prevenção contra incêndios para obras industriais, comerciais e residenciais, em conformidade com NBR, NFPA e COSCIP.</p>
+      </div>
+      <div class="serv-card anim up">
+        <div class="serv-img">
+          <img src="Extintec_midias/008_midia_8.png" alt="Retirada do AVCB e laudos técnicos de segurança">
+        </div>
+        <h3>AVCB e laudos técnicos</h3>
+        <p>Assessoria completa para obtenção do Auto de Vistoria do Corpo de Bombeiros (AVCB) e elaboração de laudos técnicos de segurança.</p>
+      </div>
+      <div class="serv-card anim up">
+        <div class="serv-img">
+          <img src="Extintec_midias/007_midia_7.png" alt="Instalação de SPDA — sistema de proteção contra descargas atmosféricas">
+        </div>
+        <h3>SPDA — Para-raios</h3>
+        <p>Instalação e manutenção de Sistemas de Proteção contra Descargas Atmosféricas (SPDA), protegendo pessoas e estruturas.</p>
+      </div>
+      <div class="serv-card anim up">
+        <div class="serv-ic">
+          <i class="fa-solid fa-gears" aria-hidden="true"></i>
+        </div>
+        <h3>Gestão de SSA e automatização</h3>
+        <p>Gestão completa de SSA e automatização do sistema de bombas de hidrantes para máxima eficiência operacional e conformidade legal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUTOS ========== -->
+<section id="produtos">
+  <div class="container">
+    <div class="sec-head">
+      <span class="badge anim scale" style="background:rgba(232,66,30,.2);color:var(--gold);border:1px solid rgba(245,131,31,.28);">Produtos</span>
+      <h2 class="sec-title anim up">Produtos que <span class="hl">fornecemos</span></h2>
+      <p class="sec-sub anim up">Linha completa de produtos para prevenção e combate a incêndios</p>
+    </div>
+    <div class="prod-g">
+      <div class="prod anim up">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <h3>Placas de sinalização</h3>
+        <p>Sinalização de emergência e rotas de fuga conforme normas ABNT</p>
+      </div>
+      <div class="prod anim up">
+        <i class="fa-solid fa-faucet-drip" aria-hidden="true"></i>
+        <h3>Válvulas</h3>
+        <p>Válvulas para sistemas hidráulicos de combate a incêndio</p>
+      </div>
+      <div class="prod anim up">
+        <i class="fa-solid fa-bell" aria-hidden="true"></i>
+        <h3>Placas de alarme</h3>
+        <p>Dispositivos de alarme e acionamento para detecção de incêndios</p>
+      </div>
+      <div class="prod anim up">
+        <i class="fa-solid fa-server" aria-hidden="true"></i>
+        <h3>Centrais de incêndio</h3>
+        <p>Painéis e centrais de controle para sistemas de detecção e alarme</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== AVCB ========== -->
+<section id="avcb">
+  <div class="container">
+    <div class="avcb-g">
+      <div class="avcb-img anim left">
+        <img src="Extintec_midias/014_midia_14.jpg" alt="AVCB — Auto de Vistoria do Corpo de Bombeiros Militar do Maranhão">
+      </div>
+      <div class="avcb-content anim right">
+        <span class="badge">AVCB</span>
+        <h2>O que é o <span class="hl">AVCB</span> e por que sua empresa precisa?</h2>
+        <p>O <strong>Auto de Vistoria do Corpo de Bombeiros (AVCB)</strong> é o documento que atesta que sua edificação atende a todas as normas de segurança contra incêndio e pânico exigidas pelo Corpo de Bombeiros Militar do Maranhão.</p>
+        <div class="avcb-alert">
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+          Sem o AVCB, sua empresa está irregular e sujeita a multas, interdições e até responsabilização civil em caso de sinistro.
+        </div>
+        <ul class="avcb-list">
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Quem é obrigado?</strong> Empresas, condomínios, hospitais, escolas, hotéis e qualquer edificação com área acima de 750 m² ou com atividades de risco.</span></li>
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Validade:</strong> O AVCB tem prazo de validade de 1 a 5 anos, dependendo da atividade da edificação.</span></li>
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Renovação:</strong> A renovação deve ser feita antes do vencimento para evitar irregularidades.</span></li>
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Processo:</strong> Elaboração de projeto técnico, implantação das medidas de segurança e vistoria do Corpo de Bombeiros.</span></li>
+        </ul>
+        <a href="https://wa.me/5598981857003?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20AVCB!" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Regularizar meu AVCB</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DEPOIMENTOS ========== -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="sec-head">
+      <span class="badge anim scale">Depoimentos</span>
+      <h2 class="sec-title anim up">O que nossos <span class="hl">clientes</span> dizem</h2>
+      <p class="sec-sub anim up">Depoimentos reais de quem confiou na Extintec</p>
+    </div>
+    <div class="dep-grid anim up">
+
+      <div class="dep-card">
+        <div class="dep-stars" aria-label="5 estrelas">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="dep-text">"Obrigado, Nadyana, pelo atendimento à todas as demandas que vos foi solicitada, sempre com toda atenção e engajada em resolver 100% da expectativa do seu cliente!"</p>
+        <div class="dep-auth">
+          <div class="dep-auth-name">
+            <strong>Matheus Araujo</strong>
+            <span>Engenheiro de Segurança da PSIU</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-card">
+        <div class="dep-stars" aria-label="5 estrelas">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="dep-text">"Sou muito grato por poder contar com profissionais tão competentes e dedicados. Obrigado Nadyana pela parceria! Só temos que agradecer a todos vocês da EXTINTEC por toda ajuda e atenção dedicada."</p>
+        <div class="dep-auth">
+          <div class="dep-auth-name">
+            <strong>Endrygo Cunha</strong>
+            <span>Administrador do Grupo BW — Gás do Norte e Gás Brasil</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-card">
+        <div class="dep-stars" aria-label="5 estrelas">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="dep-text">"Fiz o NR35 na Extintec e só tenho a agradecer a Nadyana, foi muito bom e indico sempre eles para os que sei que precisam desse treinamento."</p>
+        <div class="dep-auth">
+          <div class="dep-auth-name">
+            <strong>Daniel Santos</strong>
+            <span>Engenheiro de Segurança</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-card">
+        <div class="dep-stars" aria-label="5 estrelas">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="dep-text">"A Extintec demonstra excelência no campo de prevenção a combate à incêndio, atuando de forma comprometida, eficiente e alinhada às melhores práticas de segurança, contribuindo significativamente para a prevenção de riscos e a proteção de pessoas e patrimônio. São top!"</p>
+        <div class="dep-auth">
+          <div class="dep-auth-name">
+            <strong>Leandro França</strong>
+            <span>Avaliação no Google · ★★★★★</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<section id="cta-banner">
+  <div class="container">
+    <div class="cta-inner anim up">
+      <h2>Pronto para proteger o seu patrimônio?</h2>
+      <p>Solicite agora mesmo uma vistoria ou orçamento gratuito. A Extintec atende todo o Maranhão com agilidade, segurança e conformidade com as normas vigentes.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/5598981857003" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Falar no WhatsApp</a>
+        <a href="#contato" class="btn-outline">Ver formas de contato</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTATO ========== -->
+<section id="contato">
+  <div class="container">
+    <div class="cont-g">
+      <div class="anim left">
+        <span class="badge">Contato</span>
+        <div class="cont-info">
+          <h2>Fale com a nossa equipe</h2>
+          <p>Entre em contato para solicitar um orçamento ou tirar suas dúvidas. Atendemos todo o Maranhão com agilidade e profissionalismo.</p>
+        </div>
+        <div class="cont-items">
+          <div class="cont-item">
+            <div class="ic"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
+            <div class="in">
+              <strong>WhatsApp / Telefone</strong>
+              <a href="https://wa.me/5598981857003" target="_blank" rel="noopener noreferrer">(98) 98185-7003</a>
+            </div>
+          </div>
+          <div class="cont-item">
+            <div class="ic"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+            <div class="in">
+              <strong>E-mail</strong>
+              <a href="mailto:nadyanachaves@hotmail.com">nadyanachaves@hotmail.com</a>
+            </div>
+          </div>
+          <div class="cont-item">
+            <div class="ic"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+            <div class="in">
+              <strong>Endereço</strong>
+              <span>R. Saramanta, 09-A, Maiobinha<br>São José do Ribamar — MA · CEP 65.110-000</span>
+            </div>
+          </div>
+          <div class="cont-item">
+            <div class="ic"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
+            <div class="in">
+              <strong>Horário de atendimento</strong>
+              <span>Segunda a sexta: 8h às 12h e 13h às 17h</span>
+            </div>
+          </div>
+        </div>
+        <div class="soc">
+          <a href="https://www.instagram.com/extintec_engenharia/" target="_blank" rel="noopener noreferrer" class="soc-a" aria-label="Instagram da Extintec" style="color:#E4405F;">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/5598981857003" target="_blank" rel="noopener noreferrer" class="soc-a" aria-label="WhatsApp da Extintec" style="color:#25D366;">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+        <div style="margin-top:2rem;display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="https://wa.me/5598981857003?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-wa">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            Falar no WhatsApp
+          </a>
+          <a href="mailto:nadyanachaves@hotmail.com" class="btn btn-primary">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            Enviar e-mail
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="foot-g">
+      <div class="foot-brand">
+        <div class="logo-box">
+          <img src="Extin_Tec_Logotipo_Oficial_BG_Mostarda.png" alt="Extintec">
+        </div>
+        <p>EXTINTEC — Soluções no Combate a Incêndio. Sediada em São José do Ribamar, atendemos todo o estado do Maranhão com engenharia de segurança e prevenção contra incêndios.</p>
+        <p class="foot-cnpj">CNPJ: 26.094.684/0001-21</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Preventivos de incêndio</a></li>
+          <li><a href="#servicos">Instalação de hidrantes</a></li>
+          <li><a href="#servicos">Projetos técnicos</a></li>
+          <li><a href="#servicos">Retirada do AVCB</a></li>
+          <li><a href="#servicos">Laudos técnicos</a></li>
+          <li><a href="#servicos">SPDA (para-raios)</a></li>
+          <li><a href="#servicos">Gestão de SSA</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="foot-div">
+    <div class="foot-bot">
+      <p>© 2026 Extintec — Engenharia de Segurança e Combate a Incêndios. Todos os direitos reservados.</p>
+      <div class="foot-soc">
+        <a href="https://www.instagram.com/extintec_engenharia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://wa.me/5598981857003" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <a href="https://wa.me/5598981857003?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Fale conosco pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+</div>
+
+<!-- RODAPÉ MONTESITE -->
+<div id="montesite-footer-badge"></div>
+<script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── Scroll progress bar ── */
+  const bar = document.getElementById('progress-bar');
+  function updateBar(){
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100;
+    bar.style.width = pct + '%';
+  }
+
+  /* ── Header scroll ── */
+  const hdr = document.getElementById('hdr');
+  window.addEventListener('scroll', function(){
+    hdr.classList.toggle('scrolled', window.scrollY > 50);
+    updateBar();
+    updateActiveNav();
+  }, {passive:true});
+
+  /* ── Mobile menu (hamburger ↔ X) ── */
+  const hbg  = document.getElementById('hbg');
+  const navM = document.getElementById('nav-mob');
+  hbg.addEventListener('click', function(){
+    const open = navM.classList.toggle('open');
+    hbg.classList.toggle('open', open);
+    hbg.setAttribute('aria-expanded', open);
+  });
+  navM.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navM.classList.remove('open');
+      hbg.classList.remove('open');
+      hbg.setAttribute('aria-expanded', 'false');
+    });
+  });
+  /* Close on outside click */
+  document.addEventListener('click', function(e){
+    if(navM.classList.contains('open') && !hdr.contains(e.target)){
+      navM.classList.remove('open');
+      hbg.classList.remove('open');
+      hbg.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ── Active nav on scroll ── */
+  const secs     = document.querySelectorAll('section[id]');
+  const dLinks   = document.querySelectorAll('#nav-desktop a[href^="#"]');
+  const mLinks   = document.querySelectorAll('#nav-mob a[href^="#"]');
+  function updateActiveNav(){
+    let cur = '';
+    secs.forEach(function(s){
+      if(window.scrollY >= s.offsetTop - 110) cur = s.id;
+    });
+    [].concat(Array.from(dLinks), Array.from(mLinks)).forEach(function(l){
+      l.classList.toggle('active-nav', l.getAttribute('href') === '#' + cur);
+    });
+  }
+
+  /* ── Scroll-reveal animation system ── */
+  /* Set stagger index --i on siblings within the same grid parent */
+  const staggerParents = [
+    '.vals-g', '.serv-g', '.prod-g',
+    '.stats-g', '.cont-items'
+  ];
+  staggerParents.forEach(function(sel){
+    var el = document.querySelector(sel);
+    if(!el) return;
+    Array.from(el.children).forEach(function(child, i){
+      if(child.classList.contains('anim')) child.style.setProperty('--i', i);
+    });
+  });
+
+  const animObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('on'); animObs.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.anim').forEach(function(el){ animObs.observe(el); });
+
+  /* ── Counter animation ── */
+  function animateCount(el){
+    var target = parseInt(el.dataset.count, 10);
+    var suffix = el.dataset.suffix || '';
+    var duration = 1400;
+    var start = performance.now();
+    function step(now){
+      var progress = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3); /* ease-out-cubic */
+      el.textContent = Math.round(eased * target) + suffix;
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var countObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var el = e.target;
+        if(el.dataset.count) animateCount(el);
+        countObs.unobserve(el);
+      }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ countObs.observe(el); });
+
+
+
+})();
+</script>
+</body>
+</html>

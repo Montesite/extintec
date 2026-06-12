@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://extintec.com.br/sitemap.xml
